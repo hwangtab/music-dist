@@ -1,0 +1,18 @@
+# 개인정보·생성물
+artists/*/private/
+docs/settlement.md
+.env
+.env.*
+
+# 제출 zip과 미리보기 임시물
+artists/*/out/*.zip
+artists/*/out/*.pdf
+artists/*/out/*_p*.png
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

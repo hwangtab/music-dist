@@ -1,0 +1,65 @@
+{
+  "slug": "k-another-me",
+  "status": "in-progress",
+  "artist": {
+    "realNameKo": "김준석",
+    "realNameEn": "Kim Junseok",
+    "nameKo": "K (김준석)",
+    "nameEn": "K",
+    "type": "Solo",
+    "typeKo": "솔로",
+    "gender": "Male",
+    "genderKo": "남성",
+    "birth": "1989-12-22",
+    "birthplace": "부산광역시",
+    "instagram": "k_is_no.1"
+  },
+  "release": {
+    "titleKo": "Another Me",
+    "titleEn": "Another Me",
+    "type": "Single",
+    "typeKo": "single",
+    "genre": "Ballad",
+    "genreKo": "발라드",
+    "titleTrack": "Another Me",
+    "releaseDate": "2026-12-10",
+    "altDates": ["2026-12-17", "2027-01-07"],
+    "territory": "국내 + 해외",
+    "territoryEn": "Domestic + Worldwide",
+    "label": "Studio NOL",
+    "labelKo": "스튜디오 놀",
+    "labelRegNo": "753-74-00653"
+  },
+  "cooperative": {
+    "member": "유",
+    "memberId": "",
+    "name": "자립음악생산조합"
+  },
+  "contact": {
+    "managerName": "황경하",
+    "managerNameEn": "Hwang Kyungha",
+    "phone": "010-4255-7893",
+    "email": "hello@studionol.co.kr"
+  },
+  "settlement": {
+    "subject": "황경하",
+    "sameAsContact": true
+  },
+  "tracks": [
+    {
+      "no": 1,
+      "titleKo": "Another Me",
+      "titleEn": "Another Me",
+      "titleTrack": "Y",
+      "lyrics": "김준석",
+      "composer": "김준석",
+      "arranger": "황경하",
+      "lyricsEn": "Kim Junseok",
+      "composerEn": "Kim Junseok",
+      "arrangerEn": "Hwang Kyungha",
+      "genre": "발라드",
+      "duration": "TODO",
+      "isrc": "TODO"
+    }
+  ]
+}
