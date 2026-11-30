@@ -23,7 +23,10 @@
     "genreKo": "발라드",
     "titleTrack": "Another Me",
     "releaseDate": "2026-12-10",
-    "altDates": ["2026-12-17", "2027-01-07"],
+    "altDates": [
+      "2026-12-17",
+      "2027-01-07"
+    ],
     "territory": "국내 + 해외",
     "territoryEn": "Domestic + Worldwide",
     "label": "Studio NOL",
@@ -58,8 +61,15 @@
       "composerEn": "Kim Junseok",
       "arrangerEn": "Hwang Kyungha",
       "genre": "발라드",
-      "duration": "TODO",
-      "isrc": "TODO"
+      "duration": "3:11",
+      "isrc": "KR-MIM-26-67386"
     }
-  ]
+  ],
+  "mims": {
+    "albumCode": "A000270120",
+    "trackCode": "T001863690",
+    "sysFileCode": "1000269530",
+    "registeredAt": "2026-12-01",
+    "isrc": "KR-MIM-26-67386"
+  }
 }
