@@ -2,6 +2,8 @@
 
 음원 유통사(바른음원협동조합)에 제출할 서류 묶음을 아티스트별로 만드는 저장소.
 
+https://github.com/hwangtab/music-dist (public)
+
 한 아티스트 = `artists/<slug>/` 한 폴더. 문서는 전부 `release.json`에서 생성한다.
 지침 정본은 [CLAUDE.md](CLAUDE.md).
 
