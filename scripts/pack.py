@@ -46,13 +46,13 @@ def main():
                     z.write(f, f"07_음원/{f.name}")
         else:
             missing.append("07_음원/")
+        # 08_정산서류는 최초 1회만 제출한다(2026-12-01 대표 확인).
+        # 이후 건은 첨부하지 않으므로 없어도 실패로 보지 않는다.
         private = base / "private"
         if private.exists():
             for f in sorted(private.iterdir()):
                 if f.is_file():
                     z.write(f, f"08_정산서류/{f.name}")
-        else:
-            missing.append("08_정산서류/")
 
     print(f"zip: {zip_path}")
     if missing:

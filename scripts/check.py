@@ -113,12 +113,10 @@ def main():
     else:
         warn("out/audio/ 없음 — 마스터 수령 후 배치")
 
-    # 8) 정산서류
+    # 8) 정산서류 — 최초 1회 제출분으로 갈음. 없어도 경고하지 않는다.
     settle_dir = base / "private"
     if settle_dir.exists() and any(settle_dir.iterdir()):
-        ok("정산서류 있음(private/)")
-    else:
-        warn("private/ 비어 있음 — 통장사본·사업자등록증·신분증 확인")
+        ok("정산서류 있음(private/) — 이번 건은 첨부 불필요")
 
     # 9) 개인정보 누출
     for md in (base / "content").glob("*.md"):
