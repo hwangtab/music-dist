@@ -1,8 +1,8 @@
-# K (Kim Junseok)
+# K (Kim Jun Seok)
 
 I sing for another me.
 
-K is the musical name of Korean actor Kim Junseok. Born in Busan in 1989, he has spent his career moving audiences on stage and screen; in music he chooses the plainest, most honest sentence instead of the polished one. His subject is always the same — the person he is now and the person he is becoming.
+K is the musical name of Korean actor Kim Jun Seok. Born in Busan in 1989, he has spent his career moving audiences on stage and screen; in music he chooses the plainest, most honest sentence instead of the polished one. His subject is always the same — the person he is now and the person he is becoming.
 
 His debut single "Another Me" began with a single patch of sky glimpsed at the end of a grey day. It is not a love song for someone else but encouragement addressed to himself, and that is where the song lives. He hopes a song that started in one person's heart will read as each listener's own story.
 

@@ -98,20 +98,46 @@ def main():
     else:
         err("assets/artist.jpg 없음 (유통사 요구 3번)")
 
-    # 7) 음원
+    # 7) 음원 — 유통사 규격은 WAV 44.1kHz/16bit(스테레오) + MP3 320kbps
     audio_dir = base / "out" / "audio"
     if audio_dir.exists():
         files = list(audio_dir.iterdir())
-        if any(f.suffix.lower() == ".wav" for f in files):
-            ok("WAV 있음")
+        wavs = [f for f in files if f.suffix.lower() == ".wav"]
+        mp3s = [f for f in files if f.suffix.lower() == ".mp3"]
+        if wavs:
+            import wave as _wave
+
+            with _wave.open(str(wavs[0]), "rb") as w:
+                sr, bits, ch = w.getframerate(), w.getsampwidth() * 8, w.getnchannels()
+                dur = w.getnframes() / float(sr)
+            if sr != 44100 or bits != 16 or ch != 2:
+                err(f"WAV 규격 불일치: {sr}Hz/{bits}bit/{ch}ch (유통사 요구 44.1kHz/16bit/2ch)")
+            else:
+                kbps = round(sr * bits * ch / 1000)
+                ok(f"WAV {sr}Hz/{bits}bit/{ch}ch {kbps}kbps {int(dur // 60)}:{dur % 60:04.1f}")
+            declared = rel.get("audio", {}).get("durationSeconds")
+            if declared and abs(float(declared) - dur) > 0.5:
+                err(f"곡 길이 불일치: release.json {declared}s vs 음원 {dur:.2f}s")
         else:
             err("WAV 없음 (유통사 요구 6번)")
-        if any(f.suffix.lower() == ".mp3" for f in files):
-            ok("MP3 있음")
+        if mp3s:
+            from mutagen.mp3 import MP3
+
+            m = MP3(str(mp3s[0]))
+            if m.info.bitrate < 320000:
+                err(f"MP3 비트레이트 부족: {m.info.bitrate // 1000}kbps (320 필요)")
+            else:
+                ok(f"MP3 {m.info.bitrate // 1000}kbps")
         else:
-            err("MP3 없음")
+            warn("MP3 없음")
     else:
         warn("out/audio/ 없음 — 마스터 수령 후 배치")
+
+    # AI 사용여부 — 유통사 요구 항목. 값이 없으면 접수되지 않는다.
+    if "aiUsed" not in rel.get("release", {}):
+        err("release.aiUsed 없음 (트랙리스트 AI 사용여부 칸)")
+    else:
+        ok(f"AI 사용여부 {'Y' if rel['release']['aiUsed'] else 'N'}")
 
     # 8) 정산서류 — 최초 1회 제출분으로 갈음. 없어도 경고하지 않는다.
     settle_dir = base / "private"

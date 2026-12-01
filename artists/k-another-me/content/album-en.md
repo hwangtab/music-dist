@@ -4,7 +4,7 @@ A grey day, clouds across the whole sky — and then, for a moment, the sun. In 
 
 "Another Me" is a ballad of one voice over piano and electric guitar. The verse stays low with the day; the chorus lifts itself with a single line, "Another Me, I love me." Saying "I am the best" out loud is not easy, so this song is the practice. What runs through it is not self-blame but patience — a person waiting for himself, curious about who he is about to become.
 
-It was recorded at Studio NOL in Seoul and produced and mixed by Hwang Kyungha, who worked the vocal breath by breath until the sound carried sincerity before polish.
+It was recorded at Studio NOL in Seoul and produced and mixed by Hwang Kyung Ha, who worked the vocal breath by breath until the sound carried sincerity before polish.
 
 ## Tracklist
 
@@ -12,10 +12,10 @@ It was recorded at Studio NOL in Seoul and produced and mixed by Hwang Kyungha, 
 
 ## Credits
 
-- Lyrics by Kim Junseok
-- Music by Kim Junseok
-- Arranged by Hwang Kyungha
-- Produced and mixed by Hwang Kyungha
+- Lyrics by Kim Jun Seok
+- Music by Kim Jun Seok
+- Arranged by Hwang Kyung Ha
+- Produced and mixed by Hwang Kyung Ha
 - Recorded at Studio NOL, Seoul
 - Label: Studio NOL
 - Distributed by Bareun Music Cooperative

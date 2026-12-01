@@ -87,7 +87,8 @@ def build_request_doc(rel, out_dir):
     a, r, c = rel["artist"], rel["release"], rel["contact"]
 
     append_to_cell(t.rows[1].cells[1], rel["cooperative"]["member"])
-    append_to_cell(t.rows[2].cells[1], a["realNameKo"])
+    # 계약자는 바음협 조합원 = 스튜디오 놀 대표 황경하(아티스트가 아니다)
+    append_to_cell(t.rows[2].cells[1], rel["cooperative"]["name"])
     append_to_cell(t.rows[3].cells[1], f" {a['nameKo']}")
     append_to_cell(t.rows[4].cells[1], f" {a['nameEn']}")
     set_cell_lines(t.rows[5].cells[1], [f"{a['typeKo']} ({a['type']})"])
@@ -111,7 +112,7 @@ def build_request_doc(rel, out_dir):
 
     set_cell_lines(
         t.rows[27].cells[1],
-        ["통장사본(정산 명의), 사업자등록증사본(제작사), 신분증사본(정산 명의)"],
+        ["정산서류는 최초 제출분으로 갈음 (재제출 불필요)"],
     )
     doc.save(str(out_dir / "01_유통요청자료.docx"))
 
@@ -291,7 +292,30 @@ def build_intro_doc(rel, slug, out_dir):
         ("유통", "바른음원협동조합"),
         ("문의", f"{rel['contact']['managerName']} / {rel['contact']['phone']} / {rel['contact']['email']}"),
     ]
+    track = rel["tracks"][0]
+    credits = [
+        ("작사", f"{track['lyrics']} ({track['lyricsEn']})"),
+        ("작곡", f"{track['composer']} ({track['composerEn']})"),
+        ("편곡", f"{track['arranger']} ({track['arrangerEn']})"),
+        ("재생시간", track.get("durationExact") and f"{track['duration']} ({track['durationExact']}초)" or track["duration"]),
+        ("ISRC", track.get("isrc", "")),
+        ("앨범코드", rel.get("mims", {}).get("albumCode", "")),
+        ("곡코드", rel.get("mims", {}).get("trackCode", "")),
+        ("음원 규격", "WAV 1,411kbps (44.1kHz/16bit/2ch) · MP3 320kbps"),
+        ("AI 사용여부", "미사용 (N)"),
+    ]
     for k, v in info:
+        p = doc.add_paragraph()
+        run = p.add_run(f"{k}  ")
+        set_run_font(run, size=10, bold=True)
+        run2 = p.add_run(v)
+        set_run_font(run2, size=10)
+        p.paragraph_format.space_after = Pt(3)
+
+    add_heading(doc, "크레딧 · 식별정보", size=11, space_before=14)
+    for k, v in credits:
+        if not v:
+            continue
         p = doc.add_paragraph()
         run = p.add_run(f"{k}  ")
         set_run_font(run, size=10, bold=True)
@@ -315,23 +339,25 @@ def build_tracklist_xlsx(rel, out_dir):
 
     cols = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"]
 
-    def row_values(name):
+    def row_values(name, en=False):
         return [
             r["titleKo"],           # A 앨범명
             track["titleTrack"],    # B 타이틀곡 Y
             track["no"],            # C 트랙
             track["titleKo"],       # D 곡목
             name,                   # E 아티스트명
-            track["lyrics"],        # F 작사
-            track["composer"],      # G 작곡
-            track["arranger"],      # H 편곡
-            r["labelKo"],           # I 기획사명
+            track["lyricsEn"] if en else track["lyrics"],        # F 작사
+            track["composerEn"] if en else track["composer"],    # G 작곡
+            track["arrangerEn"] if en else track["arranger"],    # H 편곡
+            r["label"] if en else r["labelKo"],                  # I 기획사명
             track["genre"],         # J 장르
             blank(track["duration"]),  # K 곡 길이
         ]
 
     def blank(v):
         return "" if not v or v == "TODO" else v
+
+    ai = "Y" if rel["release"].get("aiUsed") else "N"
 
     # 양식에 남아 있는 예시값·빈 행을 먼저 비운다(2~13행은 곡 자리).
     for sheet in (dom, intl):
@@ -340,11 +366,33 @@ def build_tracklist_xlsx(rel, out_dir):
                 if cell.row != 14:
                     cell.value = None
 
-    for sheet, name in ((dom, a["nameKo"]), (intl, a["nameEn"] or a["nameKo"])):
-        for col, val in zip(cols, row_values(name)):
+    for sheet, name, en in ((dom, a["nameKo"], False), (intl, a["nameEn"] or a["nameKo"], True)):
+        for col, val in zip(cols, row_values(name, en)):
             sheet[f"{col}2"] = val
+        # ISRC는 해외 시트에만 있다(L열)
         if "ISRC코드" in [c.value for c in sheet[1]]:
             sheet["L2"] = blank(track["isrc"])
+        # AI 사용여부 — 유통사가 요구한 필수 칸. 빈칸으로 두지 않는다.
+        ai_col = ("M" if "ISRC코드" in [c.value for c in sheet[1]] else "L")
+        header = sheet[f"{ai_col}1"]
+        header.value = "AI 사용여부"
+        header._style = sheet["A1"]._style
+        sheet[f"{ai_col}2"] = ai
+        sheet[f"{ai_col}2"]._style = sheet["A2"]._style
+        # 영문 이름과 ISRC가 잘리지 않도록 열 폭을 넓힌다
+        widths = {"A": 20, "B": 9, "C": 7, "D": 20, "E": 13, "F": 16,
+                  "G": 16, "H": 17, "I": 15, "J": 10, "K": 9}
+        for col, w in widths.items():
+            sheet.column_dimensions[col].width = w
+        if ai_col == "M":
+            sheet.column_dimensions["L"].width = 20
+        sheet.column_dimensions[ai_col].width = 12
+        # 입력 안내(필수 체크)를 14행 안내문에 덧붙인다
+        note = sheet["A14"]
+        if note.value and "AI 사용여부 칸은" not in str(note.value):
+            note.value = str(note.value) + "\n4. AI 사용여부 칸은 Y/N 중 하나를 반드시 기입(미사용도 N으로 표시)"
+        # 안내문이 4줄이 되었으니 행 높이를 늘린다
+        sheet.row_dimensions[14].height = 85
         # 인쇄 레이아웃: 가로 1페이지에 맞춘다
         sheet.page_setup.orientation = "landscape"
         sheet.page_setup.fitToWidth = 1

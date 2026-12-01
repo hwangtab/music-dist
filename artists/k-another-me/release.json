@@ -1,9 +1,9 @@
 {
   "slug": "k-another-me",
-  "status": "in-progress",
+  "status": "submitted",
   "artist": {
     "realNameKo": "김준석",
-    "realNameEn": "Kim Junseok",
+    "realNameEn": "Kim Jun Seok",
     "nameKo": "K (김준석)",
     "nameEn": "K",
     "type": "Solo",
@@ -31,16 +31,18 @@
     "territoryEn": "Domestic + Worldwide",
     "label": "Studio NOL",
     "labelKo": "스튜디오 놀",
-    "labelRegNo": "753-74-00653"
+    "labelRegNo": "753-74-00653",
+    "aiUsed": false
   },
   "cooperative": {
     "member": "유",
     "memberId": "",
-    "name": "자립음악생산조합"
+    "name": "황경하",
+    "note": "스튜디오 놀 대표 황경하 개인 자격으로 가입. 아티스트(김준석) 명의가 아니다."
   },
   "contact": {
     "managerName": "황경하",
-    "managerNameEn": "Hwang Kyungha",
+    "managerNameEn": "Hwang Kyung Ha",
     "phone": "010-4255-7893",
     "email": "hello@studionol.co.kr"
   },
@@ -57,9 +59,9 @@
       "lyrics": "김준석",
       "composer": "김준석",
       "arranger": "황경하",
-      "lyricsEn": "Kim Junseok",
-      "composerEn": "Kim Junseok",
-      "arrangerEn": "Hwang Kyungha",
+      "lyricsEn": "Kim Jun Seok",
+      "composerEn": "Kim Jun Seok",
+      "arrangerEn": "Hwang Kyung Ha",
       "genre": "발라드",
       "duration": "3:05",
       "isrc": "KR-MIM-26-67386",
@@ -78,6 +80,8 @@
     "mp3": "Another Me_Master_320kbps.mp3",
     "sampleRate": 44100,
     "bitDepth": 16,
+    "channels": 2,
+    "bitrateKbps": 1411,
     "durationSeconds": 184.83
   }
 }

@@ -4,10 +4,11 @@ docs/settlement.md
 .env
 .env.*
 
-# 제출 zip과 미리보기 임시물
+# 제출 zip
 artists/*/out/*.zip
-artists/*/out/*.pdf
-artists/*/out/*_p*.png
+
+# 미리보기 부산물 — 산출물 폴더를 더럽히지 않도록 저장소 루트에 모은다
+.preview/
 
 # 음원 원본 — 발매 전 마스터가 공개 저장소에 올라가면 안 된다
 artists/*/out/audio/

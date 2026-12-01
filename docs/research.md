@@ -34,6 +34,6 @@
 
 ## 영문 표기
 
-- 이름: Kim Junseok (성 Kim, 이름 Junseok — 붙여 쓴다)
+- 이름: Kim Jun Seok (성 Kim, 이름 Junseok — 붙여 쓴다)
 - 활동명: K
 - 소개 문장은 국문을 직역하지 말고 영문 독자가 읽히는 문장으로 다시 쓴다.
