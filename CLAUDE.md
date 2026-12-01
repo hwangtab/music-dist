@@ -56,6 +56,7 @@
 
 ## 커밋
 
-- `artists/<slug>/private/`, `docs/settlement.md`, `*.env`는 커밋하지 않는다.
-- 생성물(`out/`)은 커밋한다 — 제출한 파일이 무엇인지 남겨야 나중에 대조할 수 있다.
+- `artists/<slug>/private/`, `artists/<slug>/out/audio/`, `docs/settlement.md`, `*.env`는 커밋하지 않는다.
+  **음원은 공개 저장소에 올리지 않는다** — 발매 전 마스터가 그대로 유출된다.
+- 생성물(`out/`)은 커밋한다 — 제출한 파일이 무엇인지 남겨야 나중에 대조할 수 있다(zip·PDF·PNG·음원 제외).
 - 문서 내용을 바꾼 커밋은 무엇을 왜 바꿨는지 본문에 적는다.

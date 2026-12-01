@@ -9,6 +9,9 @@ artists/*/out/*.zip
 artists/*/out/*.pdf
 artists/*/out/*_p*.png
 
+# 음원 원본 — 발매 전 마스터가 공개 저장소에 올라가면 안 된다
+artists/*/out/audio/
+
 # python
 __pycache__/
 *.pyc

@@ -61,8 +61,9 @@
       "composerEn": "Kim Junseok",
       "arrangerEn": "Hwang Kyungha",
       "genre": "발라드",
-      "duration": "3:11",
-      "isrc": "KR-MIM-26-67386"
+      "duration": "3:05",
+      "isrc": "KR-MIM-26-67386",
+      "durationExact": "184.83"
     }
   ],
   "mims": {
@@ -71,5 +72,12 @@
     "sysFileCode": "1000269530",
     "registeredAt": "2026-12-01",
     "isrc": "KR-MIM-26-67386"
+  },
+  "audio": {
+    "wav": "Another Me_Master.wav",
+    "mp3": "Another Me_Master_320kbps.mp3",
+    "sampleRate": 44100,
+    "bitDepth": 16,
+    "durationSeconds": 184.83
   }
 }
